@@ -8,7 +8,7 @@ lLocation = {
   "SDV ISI PARIS": "SDV Défense",
 };
 
-function replaceText(sText) {
+function replaceText(sText, isMonth = false) {
   if (sText.toLowerCase().trim().search("bâtiment principal") !== -1) {
     sText = sText.replaceAll("Bâtiment principal", "BP");
   }
@@ -33,6 +33,16 @@ function replaceText(sText) {
     }
   }
 
+  if (isMonth) {
+    if (sText.search(/E\d+/) !== -1) {
+      sText = sText.replaceAll(/E\d+/g, "");
+    }
+
+    if (sText.search("BT") !== -1) {
+      sText = sText.replaceAll("BT", "");
+    }
+  }
+
   return sText;
 }
 
@@ -45,9 +55,20 @@ function fixCalendar() {
 
   isUpdated = true;
 
+  const isWeek =
+    (
+      document.getElementsByClassName("btn btn-primary ms-2")[0]?.textContent ||
+      ""
+    )
+      .toLowerCase()
+      .trim() === "mois";
+
   var getNameClass = document.getElementsByClassName("card-title mb-2");
   for (let i = 0; i < getNameClass.length; i++) {
-    getNameClass[i].textContent = replaceText(getNameClass[i].textContent);
+    getNameClass[i].textContent = replaceText(
+      getNameClass[i].textContent,
+      !isWeek,
+    );
     getNameClass[i].style = "font-size: 0.8rem; font-weight: bold";
   }
 
@@ -69,7 +90,11 @@ function fixCalendar() {
 
       spans[j].style =
         "white-space: normal !important; word-break: break-word;";
-      spans[j].textContent = replaceText(spans[j].textContent);
+      spans[j].textContent = replaceText(spans[j].textContent, !isWeek);
+
+      if (!isWeek) {
+        spans[j].style.display = "none";
+      }
     }
 
     const elementHours = spans[spans.length - 1];
@@ -90,7 +115,33 @@ function fixCalendar() {
     }
   }
 
+  const elementTitle =
+    document.getElementsByClassName("card mb-3")[1]?.querySelector(".h5") ||
+    null;
+
+  if (elementTitle) {
+    elementTitle.textContent =
+      (isWeek && "Total heures de cours de la semaine") ||
+      "Total heures de cours du mois";
+
+    if (!isWeek) {
+      var eventBlocks = document.getElementsByClassName(
+        "toastui-calendar-weekday-event",
+      );
+
+      for (let i = 0; i < eventBlocks.length; i++) {
+        eventBlocks[i].style.height = "auto";
+        eventBlocks[i].style.lineHeight = "normal";
+      }
+    }
+  }
+
   getTotalHours = document.getElementsByClassName("list-group")[1];
+  if (!getTotalHours) {
+    isUpdated = false;
+    return;
+  }
+
   getTotalHours.innerHTML = "";
 
   if (Object.keys(lTotalHours).length === 0) {
