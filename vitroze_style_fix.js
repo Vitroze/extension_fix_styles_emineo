@@ -1,1 +1,190 @@
-console.log("Hello from the content script!");
+var sURL = window.location.host;
+if (sURL !== "cesar.emineo-education.fr") {
+  console.log("Not on cesar.emineo-education.fr, skipping style fix.");
+  throw new Error("Not on cesar.emineo-education.fr, skipping style fix.");
+}
+
+lNameClass = {
+  "CPI 1-28 A": "B1 A",
+  "CPI 1-28 B": "B1 B",
+  "CPI 2-28 A": "B2 A",
+  "CPI 2-28 B": "B2 B",
+};
+
+lLocation = {
+  "SDV ISI PARIS": "SDV Défense",
+};
+
+function replaceText(sText) {
+  if (sText.search("Bâtiment principal") !== -1) {
+    sText = sText.replaceAll("Bâtiment principal", "BP");
+  }
+
+  if (sText.search("- planning") !== -1) {
+    const count = (sText.match(/- planning/g) || []).length;
+    if (count > 1) {
+      sText = sText.replaceAll("- planning", ";");
+    } else {
+      sText = sText.replaceAll("- planning", "");
+    }
+  }
+
+  for (const [key, value] of Object.entries(lNameClass)) {
+    if (sText.toLowerCase().search(key.toLowerCase()) !== -1) {
+      sText = sText.replaceAll(key, value);
+    }
+  }
+
+  for (const [key, value] of Object.entries(lLocation)) {
+    if (sText.toLowerCase().search(key.toLowerCase()) !== -1) {
+      sText = sText.replaceAll(key, value);
+    }
+  }
+
+  return sText;
+}
+
+// Fix the styles Calendar
+let isUpdated = false;
+function fixCalendar() {
+  if (isUpdated) {
+    return;
+  }
+
+  isUpdated = true;
+
+  var getNameClass = document.getElementsByClassName("card-title mb-2");
+  for (let i = 0; i < getNameClass.length; i++) {
+    getNameClass[i].style = "font-size: 0.8rem; font-weight: bold";
+  }
+
+  var getDescriptionClass = document.getElementsByClassName(
+    "d-flex flex-column gap-1",
+  );
+
+  lTotalHours = [];
+  for (let i = 0; i < getDescriptionClass.length; i++) {
+    getDescriptionClass[i].className = "d-flex flex-column gap-1 w-100";
+    getDescriptionClass[i].style = "min-width: 0; font-size: 0.7rem;";
+
+    var spans = getDescriptionClass[i].getElementsByTagName("span");
+    for (let j = 0; j < spans.length; j++) {
+      if (spans[j].textContent == "") {
+        spans[j].parentNode.removeChild(spans[j]);
+        continue;
+      }
+
+      spans[j].textContent = replaceText(spans[j].textContent);
+      spans[j].style = "white-space: normal !important; word-break: break-word";
+    }
+
+    console.log(spans[spans.length - 1]);
+    const elementHours = spans[spans.length - 1];
+    if (elementHours && elementHours.textContent.indexOf("-") !== -1) {
+      // Format : "09:00 - 12:00"
+      const hours = elementHours.textContent.split("-");
+      const startHour = hours[0].trim();
+      const endHour = hours[1].trim();
+
+      const startHourParts = startHour.split(":");
+      const endHourParts = endHour.split(":");
+      const totalHours =
+        parseInt(endHourParts[0]) -
+        parseInt(startHourParts[0]) +
+        (parseInt(endHourParts[1]) - parseInt(startHourParts[1])) / 60;
+      lTotalHours[getNameClass[i].textContent.trim()] =
+        (lTotalHours[getNameClass[i].textContent.trim()] || 0) + totalHours;
+    }
+  }
+
+  getTotalHours = document.getElementsByClassName("list-group")[1];
+  getTotalHours.innerHTML = "";
+
+  if (Object.keys(lTotalHours).length === 0) {
+    const div = document.createElement("div");
+    div.className = "bd-callout my-0";
+    const p = document.createElement("p");
+    p.className = "mb-0";
+    p.textContent = "Aucun cours";
+    div.appendChild(p);
+    getTotalHours.appendChild(div);
+  }
+
+  const sortedTotalHours = Object.entries(lTotalHours).sort(
+    (a, b) => b[1] - a[1],
+  );
+
+  for (const [className, totalHours] of sortedTotalHours) {
+    const li = document.createElement("li");
+    li.className =
+      "list-group-item d-inline-flex align-items-center justify-content-between";
+    const div1 = document.createElement("div");
+    div1.className = "d-inline-flex";
+    const span1 = document.createElement("span");
+    span1.className = "d-inline-flex";
+    span1.style = "height:23px; width:23px; background-color: #bfbfbf;";
+    div1.appendChild(span1);
+    const span2 = document.createElement("span");
+    span2.className = "d-inline-flex ms-2";
+    span2.textContent = className;
+    div1.appendChild(span2);
+    li.appendChild(div1);
+
+    const div2 = document.createElement("div");
+    const span3 = document.createElement("span");
+    span3.className = "d-inline-flex";
+    span3.textContent = totalHours.toFixed(2) + " Heures";
+    div2.appendChild(span3);
+    li.appendChild(div2);
+
+    getTotalHours.appendChild(li);
+  }
+
+  setTimeout(() => {
+    isUpdated = false;
+  }, 200);
+}
+
+function fixHome() {
+  isUpdated = true;
+  var cardTitleH6 = document.getElementsByClassName("card-title h6");
+  for (let i = 0; i < cardTitleH6.length; i++) {
+    cardTitleH6[i].style = "font-size: 0.8rem; font-weight: bold";
+  }
+
+  var cardText = document.getElementsByClassName("card-text");
+  for (let i = 0; i < cardText.length; i++) {
+    cardText[i].style = "font-size: 0.7rem;";
+  }
+
+  var avatarImg = document.getElementsByClassName(
+    "img-booklet-phase rounded-circle img-fluid",
+  );
+
+  for (let i = 0; i < avatarImg.length; i++) {
+    if (avatarImg[i].src.includes("no-avatar")) {
+      avatarImg[i].parentNode.removeChild(avatarImg[i]);
+    }
+  }
+
+  setTimeout(() => {
+    isUpdated = false;
+  }, 200);
+}
+
+const observer = new MutationObserver((mutationsList, observer) => {
+  if (window.timerUpdate) clearTimeout(window.timerUpdate);
+  window.timerUpdate = setTimeout(() => {
+    if (isUpdated) {
+      return;
+    }
+    if (window.location.pathname.search("emploi-du-temps") !== -1) {
+      fixCalendar();
+    } else if (window.location.pathname === "/") {
+      fixHome();
+    }
+  }, 200);
+});
+
+observer.observe(document.body, { childList: true, subtree: true });
+console.log("Style fix applied to cesar.emineo-education.fr");
