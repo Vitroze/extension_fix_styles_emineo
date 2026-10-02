@@ -16,7 +16,7 @@ lLocation = {
 };
 
 function replaceText(sText) {
-  if (sText.search("Bâtiment principal") !== -1) {
+  if (sText.toLowerCase().trim().search("bâtiment principal") !== -1) {
     sText = sText.replaceAll("Bâtiment principal", "BP");
   }
 
@@ -68,14 +68,15 @@ function fixCalendar() {
     getDescriptionClass[i].style = "min-width: 0; font-size: 0.7rem;";
 
     var spans = getDescriptionClass[i].getElementsByTagName("span");
-    for (let j = 0; j < spans.length; j++) {
-      if (spans[j].textContent == "") {
+    for (let j = spans.length - 1; j >= 0; j--) {
+      if (spans[j].textContent.trim() === "") {
         spans[j].parentNode.removeChild(spans[j]);
         continue;
       }
 
       spans[j].textContent = replaceText(spans[j].textContent);
-      spans[j].style = "white-space: normal !important; word-break: break-word";
+      spans[j].style =
+        "white-space: normal !important; word-break: break-word;";
     }
 
     const elementHours = spans[spans.length - 1];
@@ -141,7 +142,7 @@ function fixCalendar() {
 
   setTimeout(() => {
     isUpdated = false;
-  }, 800);
+  }, 300);
 }
 
 function fixHome() {
