@@ -128,7 +128,7 @@ function fixCalendar() {
     const div2 = document.createElement("div");
     const span3 = document.createElement("span");
     span3.className = "d-inline-flex";
-    span3.textContent = totalHours.toFixed(2) + " Heures";
+    span3.textContent = totalHours + " Heures";
     div2.appendChild(span3);
     li.appendChild(div2);
 
