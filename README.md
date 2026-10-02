@@ -76,6 +76,16 @@ Un lien simple est ajouté dans le menu pour accéder au portfolio.
 5. Sélectionnez le dossier du projet.
 6. L’extension apparaît alors dans votre navigateur.
 
+### Sur Firefox
+
+1. Ouvrez Firefox.
+2. Allez dans `about:addons`.
+3. Cliquez sur l’onglet `Extensions`.
+4. Activez le mode `Développeur`.
+5. Cliquez sur `Charger un module complémentaire temporaire`.
+6. Sélectionnez le dossier du projet.
+7. L’extension est alors installée temporairement pour le test.
+
 ### Vérification
 
 Pour utiliser l’extension, ouvrez simplement :
@@ -114,18 +124,7 @@ extension_fix_styles_emineo/
 
 ---
 
-## Installation
-
-### Sur Chrome / Edge
-
-1. Ouvrez le navigateur.
-2. Allez dans `chrome://extensions` ou `edge://extensions`.
-3. Activez le mode `Développeur` ou `Developer mode`.
-4. Cliquez sur `Charger l’extension non empaquetée`.
-5. Sélectionnez le dossier contenant cette extension.
-6. Vérifiez que l’extension apparaît dans la liste.
-
-### Navigation
+## Navigation
 
 L’extension ne s’exécute que sur le domaine de l’ENT :
 
@@ -144,59 +143,3 @@ Une fois installée :
 - la page se met à jour sans action supplémentaire.
 
 Le script est conçu pour être réactif : il observe les changements de la page et applique les corrections dès que le contenu est affiché.
-
----
-
-## Limites et points importants
-
-- L’extension fonctionne uniquement sur le site `cesar.emineo-education.fr`.
-- Si le site change de structure, il peut falloir mettre à jour le code.
-- Elle est conçue pour un usage personnel et pratique, pas pour remplacer une application complète.
-- Elle agit directement dans le navigateur pour améliorer l’affichage sans modifier le site officiel.
-
----
-
-## Développement
-
-Pour modifier le comportement :
-
-1. ouvrez `vitroze_style_fix.js`,
-2. adaptez les règles de remplacement ou les styles,
-3. rechargez l’extension dans Chrome/Edge pour tester.
-
-Vous pouvez aussi modifier `manifest.json` pour ajuster :
-
-- le domaine ciblé,
-- les scripts injectés,
-- la version de l’extension.
-
----
-
-## Exemple de configuration manifest
-
-```json
-{
-  "manifest_version": 2,
-  "name": "Style Emineo/Cesar",
-  "version": "1.0",
-  "description": "Correctif de styles pour le Emineo/Cesar.",
-  "content_scripts": [
-    {
-      "matches": ["*://cesar.emineo-education.fr/*"],
-      "js": ["vitroze_style_fix.js"]
-    }
-  ]
-}
-```
-
----
-
-## Licence
-
-Ce projet est fourni tel quel, sans garantie explicite ou implicite. Il est destiné à un usage interne ou personnel.
-
----
-
-## Auteur
-
-Projet créé pour améliorer l’expérience sur l’ENT Emineo/Cesar.
