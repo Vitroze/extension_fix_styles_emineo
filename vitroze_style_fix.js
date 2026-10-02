@@ -184,14 +184,11 @@ function addPortfolioHeader() {
   li.innerHTML = `
     <a href="https://www.vitroze-dev.fr" class="text-white me-2" target="_blank" rel="noopener noreferrer" aria-label="Portfolio de Vitroze Dev">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" height="24" aria-hidden="true">
-            <!-- Mallette de portfolio -->
             <path d="M6.5 1A1.5 1.5 0 0 0 5 2.5V4H1.5A1.5 1.5 0 0 0 0 5.5v7A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 14.5 4H11V2.5A1.5 1.5 0 0 0 9.5 1zm0 1h3a.5.5 0 0 1 .5.5V4H6V2.5a.5.5 0 0 1 .5-.5"/>
-            <!-- Fermoir -->
             <rect x="7" y="7.5" width="2" height="2" rx=".4" fill="#000" fill-opacity=".35"/>
         </svg>
     </a>
     <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow notifications">
-    </ul><!-- End Notification Dropdown Items -->
   `;
   header.insertBefore(li, header.firstChild);
   oPortfolio = li;
