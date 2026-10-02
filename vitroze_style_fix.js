@@ -121,6 +121,7 @@ function fixCalendar() {
     div1.appendChild(span1);
     const span2 = document.createElement("span");
     span2.className = "d-inline-flex ms-2";
+    span2.style = "max-width: 10rem;";
     span2.textContent = className;
     div1.appendChild(span2);
     li.appendChild(div1);
