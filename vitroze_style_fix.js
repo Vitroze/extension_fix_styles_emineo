@@ -78,7 +78,6 @@ function fixCalendar() {
       spans[j].style = "white-space: normal !important; word-break: break-word";
     }
 
-    console.log(spans[spans.length - 1]);
     const elementHours = spans[spans.length - 1];
     if (elementHours && elementHours.textContent.indexOf("-") !== -1) {
       // Format : "09:00 - 12:00"
@@ -214,11 +213,8 @@ const observer = new MutationObserver((mutationsList, observer) => {
       fixHome();
     }
 
-    console.log("DOM updated, style fix applied.");
-
     addPortfolioHeader();
   }, 200);
 });
 
 observer.observe(document.body, { childList: true, subtree: true });
-console.log("Style fix applied to cesar.emineo-education.fr");
