@@ -25,11 +25,10 @@ function replaceText(sText) {
     sText = sText.replaceAll("- planning", count > 1 ? ";" : "");
   }
 
-  for (const [key, value] of Object.entries(lNameClass)) {
-    if (sText.toLowerCase().search(key.toLowerCase()) !== -1) {
-      sText = sText.replaceAll(key, value);
-    }
-  }
+  // Regex to CPI 1-28 A => B1 A, CPI 2-28 B => B2 B
+  sText = sText.replaceAll(/CPI\s+(\d)-28\s+([AB])/g, (match, p1, p2) => {
+    return `B${p1} ${p2}`;
+  });
 
   for (const [key, value] of Object.entries(lLocation)) {
     if (sText.toLowerCase().search(key.toLowerCase()) !== -1) {
@@ -70,9 +69,9 @@ function fixCalendar() {
         continue;
       }
 
-      spans[j].textContent = replaceText(spans[j].textContent);
       spans[j].style =
         "white-space: normal !important; word-break: break-word;";
+      spans[j].textContent = replaceText(spans[j].textContent);
     }
 
     const elementHours = spans[spans.length - 1];
