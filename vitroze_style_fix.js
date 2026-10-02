@@ -18,6 +18,10 @@ function replaceText(sText) {
     sText = sText.replaceAll("- planning", count > 1 ? ";" : "");
   }
 
+  if (sText.search(/\[B\d\]/) !== -1) {
+    sText = sText.replaceAll(/\[B\d\]/g, "");
+  }
+
   // Regex to CPI 1-28 A => B1 A, CPI 2-28 B => B2 B
   sText = sText.replaceAll(/CPI\s+(\d)-28\s+([AB])/g, (match, p1, p2) => {
     return `B${p1} ${p2}`;
@@ -43,6 +47,7 @@ function fixCalendar() {
 
   var getNameClass = document.getElementsByClassName("card-title mb-2");
   for (let i = 0; i < getNameClass.length; i++) {
+    getNameClass[i].textContent = replaceText(getNameClass[i].textContent);
     getNameClass[i].style = "font-size: 0.8rem; font-weight: bold";
   }
 
