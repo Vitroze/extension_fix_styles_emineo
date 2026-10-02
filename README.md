@@ -4,6 +4,8 @@ Une extension simple qui améliore la lecture et l’utilisation de l’ENT Emin
 
 Elle corrige automatiquement certains affichages qui sont peu lisibles, en réécrivant certains libellés, en ajustant les styles et en rendant le calendrier plus clair pour les étudiants.
 
+L'extension s'execute uniquement sur le domaine de cesar.emineo-education.fr.
+
 ## Pourquoi cette extension ?
 
 L’ENT n’est pas toujours très agréable à lire : certains textes sont trop denses, certains intitulés sont mal formatés et l’agencement du calendrier peut être difficile à utiliser. Cette extension vise à rendre la plateforme plus fluide et plus lisible, sans modifier le fond du service.
@@ -86,16 +88,6 @@ Un lien simple est ajouté dans le menu pour accéder au portfolio.
 6. Sélectionnez le dossier du projet.
 7. L’extension est alors installée temporairement pour le test.
 
-### Vérification
-
-Pour utiliser l’extension, ouvrez simplement :
-
-- `https://cesar.emineo-education.fr`
-
-Elle se charge automatiquement sur ce site.
-
----
-
 ## Utilisation
 
 Une fois installée, rien de compliqué à faire :
@@ -105,41 +97,3 @@ Une fois installée, rien de compliqué à faire :
 - profitez d’une interface plus lisible et plus agréable.
 
 La correction s’applique dès que la page charge, sans intervention manuelle.
-
----
-
-## Structure du projet
-
-```text
-extension_fix_styles_emineo/
-├── manifest.json
-├── vitroze_style_fix.js
-├── README.md
-└── icons/
-```
-
-- `manifest.json` : configuration de l’extension Chromium.
-- `vitroze_style_fix.js` : logique de correction des styles et du texte.
-- `README.md` : documentation de l’extension.
-
----
-
-## Navigation
-
-L’extension ne s’exécute que sur le domaine de l’ENT :
-
-- `cesar.emineo-education.fr`
-
-Si vous ouvrez un autre site, le script ne fera rien.
-
----
-
-## Utilisation
-
-Une fois installée :
-
-- ouvrez le site `https://cesar.emineo-education.fr`
-- l’extension injecte automatiquement les correctifs,
-- la page se met à jour sans action supplémentaire.
-
-Le script est conçu pour être réactif : il observe les changements de la page et applique les corrections dès que le contenu est affiché.
