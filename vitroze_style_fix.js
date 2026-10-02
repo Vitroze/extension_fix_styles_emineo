@@ -22,11 +22,7 @@ function replaceText(sText) {
 
   if (sText.search("- planning") !== -1) {
     const count = (sText.match(/- planning/g) || []).length;
-    if (count > 1) {
-      sText = sText.replaceAll("- planning", ";");
-    } else {
-      sText = sText.replaceAll("- planning", "");
-    }
+    sText = sText.replaceAll("- planning", count > 1 ? ";" : "");
   }
 
   for (const [key, value] of Object.entries(lNameClass)) {
