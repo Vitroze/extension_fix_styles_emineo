@@ -4,13 +4,6 @@ if (sURL !== "cesar.emineo-education.fr") {
   throw new Error("Not on cesar.emineo-education.fr, skipping style fix.");
 }
 
-lNameClass = {
-  "CPI 1-28 A": "B1 A",
-  "CPI 1-28 B": "B1 B",
-  "CPI 2-28 A": "B2 A",
-  "CPI 2-28 B": "B2 B",
-};
-
 lLocation = {
   "SDV ISI PARIS": "SDV Défense",
 };
