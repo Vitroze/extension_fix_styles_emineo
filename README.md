@@ -77,14 +77,19 @@ Un lien simple est ajouté dans le menu pour accéder au portfolio.
 
 Le fichier XPI est signé par Mozilla lors de sa publication. Les navigateurs basés sur Firefox peuvent appliquer leurs propres restrictions de signature ou de compatibilité.
 
-### Chrome, Edge et autres navigateurs Chromium
+### Chrome, Edge, Brave, Opera et Vivaldi
 
-Ces navigateurs ne prennent pas en charge le format XPI. Pour les utiliser, installez l’extension depuis les sources :
+Ces navigateurs ne prennent pas en charge le format XPI. Pour installer l’extension depuis les sources :
 
-1. Ouvrez `chrome://extensions` ou `edge://extensions`.
-2. Activez le mode `Développeur`.
-3. Cliquez sur `Charger l’extension non empaquetée`.
-4. Sélectionnez le dossier contenant `manifest.json`.
+1. Téléchargez l’archive **Source code (zip)** depuis les Assets de la Release et extrayez-la.
+2. Ouvrez la page des extensions du navigateur :
+   - Chrome : `chrome://extensions`
+   - Edge : `edge://extensions`
+   - Brave : `brave://extensions`
+   - Opera : `opera://extensions`
+   - Vivaldi : `vivaldi://extensions`
+3. Activez le mode développeur.
+4. Cliquez sur **Charger l’extension non empaquetée** et sélectionnez le dossier extrait qui contient `manifest.json`.
 
 ## Utilisation
 

@@ -79,3 +79,53 @@ jobs:
           tag_name: ${{ github.event.release.tag_name }}
           files: style-emineo.xpi
           overwrite_files: true
+
+      - name: Add browser installation guide to the Release
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const marker = "<!-- browser-installation-guide -->";
+            const { owner, repo } = context.repo;
+            const releaseId = context.payload.release.id;
+            const { data: release } = await github.rest.repos.getRelease({
+              owner,
+              repo,
+              release_id: releaseId,
+            });
+
+            if ((release.body || "").includes(marker)) {
+              core.info("The browser installation guide is already in this Release.");
+              return;
+            }
+
+            const guide = [
+              "## Installation selon le navigateur",
+              "",
+              "### Firefox et navigateurs compatibles avec les extensions Firefox",
+              "1. Téléchargez `style-emineo.xpi` dans les Assets ci-dessous.",
+              "2. Ouvrez le fichier avec Firefox et confirmez l’installation.",
+              "",
+              "### Chrome, Edge, Brave, Opera et Vivaldi",
+              "Le format XPI n’est pas pris en charge. Téléchargez l’archive `Source code (zip)` dans les Assets, extrayez-la, puis ouvrez la page des extensions :",
+              "- Chrome : `chrome://extensions`",
+              "- Edge : `edge://extensions`",
+              "- Brave : `brave://extensions`",
+              "- Opera : `opera://extensions`",
+              "- Vivaldi : `vivaldi://extensions`",
+              "",
+              "Activez le mode développeur, cliquez sur **Charger l’extension non empaquetée**, puis sélectionnez le dossier extrait qui contient `manifest.json`.",
+              "",
+              "### Safari",
+              "L’installation du XPI n’est pas prise en charge et cette extension n’est pas distribuée pour Safari.",
+            ].join("\n");
+            const body = [release.body || "", marker, guide]
+              .map((section) => section.trim())
+              .filter(Boolean)
+              .join("\n\n");
+
+            await github.rest.repos.updateRelease({
+              owner,
+              repo,
+              release_id: releaseId,
+              body,
+            });
