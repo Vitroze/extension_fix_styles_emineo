@@ -1,0 +1,50 @@
+name: Publish signed XPI
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  sign-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out release source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Prepare extension source
+        run: |
+          mkdir dist
+          cp manifest.json vitroze_style_fix.js dist/
+
+      - name: Sign extension with Mozilla
+        env:
+          AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+          AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+        run: |
+          npm install --global web-ext
+          web-ext sign \
+            --source-dir dist \
+            --artifacts-dir artifacts \
+            --channel unlisted \
+            --api-key "$AMO_JWT_ISSUER" \
+            --api-secret "$AMO_JWT_SECRET"
+          signed_xpi="$(find artifacts -maxdepth 1 -name '*.xpi' -print -quit)"
+          test -n "$signed_xpi"
+          cp "$signed_xpi" style-emineo.xpi
+
+      - name: Attach XPI to the Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.release.tag_name }}
+          files: style-emineo.xpi
+          overwrite_files: true

@@ -67,26 +67,24 @@ Un lien simple est ajouté dans le menu pour accéder au portfolio.
 
 ---
 
-## Installation rapide
+## Installation
 
-### Sur Chrome / Edge
+### Firefox et navigateurs compatibles avec les extensions Firefox
 
-1. Ouvrez votre navigateur.
-2. Allez dans `chrome://extensions` ou `edge://extensions`.
-3. Activez le mode `Développeur`.
-4. Cliquez sur `Charger l’extension non empaquetée`.
-5. Sélectionnez le dossier du projet.
-6. L’extension apparaît alors dans votre navigateur.
+1. Ouvrez la [dernière Release](https://github.com/Vitroze/extension_fix_styles_emineo/releases/latest).
+2. Téléchargez `style-emineo.xpi` dans la section **Assets**.
+3. Ouvrez le fichier téléchargé avec Firefox et confirmez l’ajout de l’extension.
 
-### Sur Firefox
+Le fichier XPI est signé par Mozilla lors de sa publication. Les navigateurs basés sur Firefox peuvent appliquer leurs propres restrictions de signature ou de compatibilité.
 
-1. Ouvrez Firefox.
-2. Allez dans `about:addons`.
-3. Cliquez sur l’onglet `Extensions`.
-4. Activez le mode `Développeur`.
-5. Cliquez sur `Charger un module complémentaire temporaire`.
-6. Sélectionnez le dossier du projet.
-7. L’extension est alors installée temporairement pour le test.
+### Chrome, Edge et autres navigateurs Chromium
+
+Ces navigateurs ne prennent pas en charge le format XPI. Pour les utiliser, installez l’extension depuis les sources :
+
+1. Ouvrez `chrome://extensions` ou `edge://extensions`.
+2. Activez le mode `Développeur`.
+3. Cliquez sur `Charger l’extension non empaquetée`.
+4. Sélectionnez le dossier contenant `manifest.json`.
 
 ## Utilisation
 
