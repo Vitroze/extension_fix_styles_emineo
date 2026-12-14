@@ -32,14 +32,45 @@ jobs:
           AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
         run: |
           npm install --global web-ext
-          web-ext sign \
+          version="$(node -p "require('./manifest.json').version")"
+          extension_id="$(node -p "require('./manifest.json').browser_specific_settings.gecko.id")"
+          sign_log="$(mktemp)"
+          trap 'rm -f "$sign_log"' EXIT
+
+          if web-ext sign \
             --source-dir dist \
             --artifacts-dir artifacts \
             --channel unlisted \
             --api-key "$AMO_JWT_ISSUER" \
-            --api-secret "$AMO_JWT_SECRET"
-          signed_xpi="$(find artifacts -maxdepth 1 -name '*.xpi' -print -quit)"
-          test -n "$signed_xpi"
+            --api-secret "$AMO_JWT_SECRET" >"$sign_log" 2>&1; then
+            cat "$sign_log"
+            signed_xpi="$(find artifacts -maxdepth 1 -type f -name '*.xpi' -print -quit)"
+            if [ -z "$signed_xpi" ]; then
+              echo "Mozilla signed the extension but no XPI was produced."
+              exit 1
+            fi
+          else
+            sign_status=$?
+            cat "$sign_log"
+            if ! grep -Fq "Version ${version} already exists." "$sign_log"; then
+              exit "$sign_status"
+            fi
+
+            signed_xpi="$(find . -maxdepth 1 -type f -name "*-${version}.xpi" -print -quit)"
+            if [ -z "$signed_xpi" ]; then
+              echo "Version ${version} already exists on AMO. Commit its signed *-${version}.xpi file at the repository root."
+              exit 1
+            fi
+
+            package_metadata="$(unzip -p "$signed_xpi" manifest.json | node -e 'let data = ""; process.stdin.on("data", chunk => data += chunk).on("end", () => { const manifest = JSON.parse(data); console.log(`${manifest.version}\t${manifest.browser_specific_settings.gecko.id}`); });')"
+            IFS=$'\t' read -r package_version package_id <<< "$package_metadata"
+            if [ "$package_version" != "$version" ] || [ "$package_id" != "$extension_id" ]; then
+              echo "The existing XPI does not match manifest version ${version} and add-on ID ${extension_id}."
+              exit 1
+            fi
+            echo "Using the existing Mozilla-signed XPI for version ${version}."
+          fi
+
           cp "$signed_xpi" style-emineo.xpi
 
       - name: Attach XPI to the Release
